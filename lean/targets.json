@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-031731-2B37-SunCircularSquareSuccessorPrimes",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "84ea37d7feb6563d2a9dd215304816dc2be7724e13da8e86d357fd5fdd8f61c4",
+      "source": {
+        "revision": "b0b77006c417aa2ed59d71ba535062923dbe4246",
+        "path": "README.md",
+        "sha256": "a16fa61b6bb0d2ae3389ec35ab1258f45f0a03861222f2e9df2125530bd83988",
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Conjecture 3.14, p. 14 of arXiv:1309.1679v9, dated 13 September 2013.",
+        "prior_credit": "Zhi-Wei Sun posed the conjecture. Remark 3.14 proves the necessary final label after fixing the initial zero and gives a permutation at size twenty."
+      },
+      "reading": {
+        "en": {
+          "statement": "Prove or disprove that for every positive integer $n\\ne4$ there is a circular permutation $(i_0,i_1,\\ldots,i_n)$ of $\\{0,1,\\ldots,n\\}$ with $i_0=0$ and $i_n=1$ such that for each $j=0,1,\\ldots,n$ the integer\n\n$$2(i_j^2+i_{j+1})+1$$\n\nis prime, where $i_{n+1}=i_0$.",
+          "title": "Sun’s Conjecture 3.14 on primes from a square and its cyclic successor",
+          "value": "A formal statement fixes the direction of each cyclic edge and the test for primality, so a construction for every allowed size or a single admissible counterexample answers the conjecture."
+        },
+        "zh": {
+          "statement": "证明或否证下述命题。对每个正整数 $n\\ne4$，存在 $\\{0,1,\\ldots,n\\}$ 的循环排列 $(i_0,i_1,\\ldots,i_n)$，满足 $i_0=0$ 和 $i_n=1$，使得对每个 $j=0,1,\\ldots,n$，整数\n\n$$2(i_j^2+i_{j+1})+1$$\n\n都是素数，其中 $i_{n+1}=i_0$。",
+          "title": "孙智伟关于循环排列中平方与后继的素数猜想 3.14",
+          "value": "形式化明确了循环相邻项的方向和素性条件。对所有允许的规模构造排列，或在其中一个规模给出反例，都能回答这条猜想。"
+        }
+      }
+    }
+  }
 }
