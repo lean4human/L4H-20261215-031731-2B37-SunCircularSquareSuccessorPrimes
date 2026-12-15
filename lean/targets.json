@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "84ea37d7feb6563d2a9dd215304816dc2be7724e13da8e86d357fd5fdd8f61c4",
-      "source": {
-        "revision": "b0b77006c417aa2ed59d71ba535062923dbe4246",
-        "path": "README.md",
-        "sha256": "a16fa61b6bb0d2ae3389ec35ab1258f45f0a03861222f2e9df2125530bd83988",
-        "authors": [
-          "Zhi-Wei Sun"
-        ],
-        "locator": "Conjecture 3.14, p. 14 of arXiv:1309.1679v9, dated 13 September 2013.",
-        "prior_credit": "Zhi-Wei Sun posed the conjecture. Remark 3.14 proves the necessary final label after fixing the initial zero and gives a permutation at size twenty."
-      },
       "reading": {
         "en": {
           "statement": "Prove or disprove that for every positive integer $n\\ne4$ there is a circular permutation $(i_0,i_1,\\ldots,i_n)$ of $\\{0,1,\\ldots,n\\}$ with $i_0=0$ and $i_n=1$ such that for each $j=0,1,\\ldots,n$ the integer\n\n$$2(i_j^2+i_{j+1})+1$$\n\nis prime, where $i_{n+1}=i_0$.",
@@ -35,7 +23,43 @@
           "title": "孙智伟关于循环排列中平方与后继的素数猜想 3.14",
           "value": "形式化明确了循环相邻项的方向和素性条件。对所有允许的规模构造排列，或在其中一个规模给出反例，都能回答这条猜想。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n=1 在原题范围内，排列 (0,1) 的两条有向边都给 3。原题排除 n=0 和 n=4。闭合边固定为 1→0，给出素数 3。",
+        "correspondence": {
+          "conclusion": "对每个合格的 n，存在一个同时满足两个端点与所有 n+1 条有向循环边素性要求的排列。README 的证明或否证请求及登记的 open-question 类型保留了原题的猜想地位。",
+          "correspondence": "README 第 5、7、9、17 行分别给出规模、排列、端点、逐边公式和闭合约定。Target.lean 第 4–9 行依次量化 n、排列和位置。Fin (n + 1) 的 val 取 0 到 n，Fin.last n 对应位置 n，finRotate (n + 1) 取下一位置并在 n 处回到 0。Nat.Prime 作用于自然数 2(i_j²+i_{j+1})+1，e 统一用于每一条边。",
+          "definitions": "以 0 到 n 为位置和标签，循环排列把每个标签恰用一次。每条有向边取当前标签的平方加后继标签，末位后继为首位。对整数 x 等于当前边的这个和，x=(p−1)/2 且 p 为奇素数等价于 2x+1 为素数。边上的 p 由该边确定，可以重复。",
+          "hypotheses": "n 是任意正整数且 n≠4。排列必须从 0 开始、以 1 结束。附注的模 3 条件用于证明末项的必要性，登记的全题只采用猜想本身的规模、端点和逐边素性条件。",
+          "reviewer": "site-review-FKGak3JwxYzbK18rKY61y9H3UNVkB7f-sqQwy1RIEXE",
+          "scope": "验收覆盖猜想 3.14 的完整存在性陈述。附注 3.14 的末项必要性论证、规模二十的见证和 OEIS A229082 是相关来源。猜想 3.15 的四倍式、猜想 3.16 的相邻乘积式及猜想 3.9 的相邻和互素条件各有独立题面。https://arxiv.org/pdf/1309.1679v9#page=14 https://arxiv.org/pdf/1309.1679v9#page=12",
+          "source_statement": "孙智伟在 arXiv:1309.1679v9 印刷及 PDF 第 14 页将此题列为 Conjecture 3.14，题号后记为 2013-09-13。原句转写为 “For any positive integer $n\\ne 4$, there exists a circular permutation $(i_0,i_1,\\ldots,i_n)$ of $0,1,\\ldots,n$ with $i_0=0$ and $i_n=1$ such that all the $n+1$ numbers $i_0^2+i_1,i_1^2+i_2,\\ldots,i_{n-1}^2+i_n,i_n^2+i_0$ are of the form $(p-1)/2$, where $p$ is an odd prime.” https://arxiv.org/pdf/1309.1679v9#page=14"
+        },
+        "dependencies": "Target 导入 Mathlib，使用自然数序与算术、Nat.Prime、有限类型 Fin、双射 Equiv、末位置 Fin.last 和循环后继 finRotate。原文附注的模 3 论证提供末项的出处。",
+        "domains": "n 及所有标签取自然数。位置集合和标签集合均为 {0,…,n}。平方、和及素性检验在自然数中解释。",
+        "evidence": {
+          "audit_sha256": "e1dfc49a3dcd71969182f9d3be4c15af9d743fabfe212ee309318f7058948a4e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "dbbd488954da633188fb279beb90547988734ae3a6d9995151b9649816746597"
+        },
+        "nonvacuity": "n=1 有实际见证 (0,1)。附注 3.14 给出 n=20 的排列，其中含 0 到 20 各一次，逐边复算得到 21 个素数。https://arxiv.org/pdf/1309.1679v9#page=14",
+        "preparer": "site-publication-b0b77006c417aa2ed59d71ba535062923dbe4246",
+        "reviewer": "site-review-FKGak3JwxYzbK18rKY61y9H3UNVkB7f-sqQwy1RIEXE",
+        "source_sha256": "a16fa61b6bb0d2ae3389ec35ab1258f45f0a03861222f2e9df2125530bd83988",
+        "target_digest": "84ea37d7feb6563d2a9dd215304816dc2be7724e13da8e86d357fd5fdd8f61c4"
+      },
+      "source": {
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Conjecture 3.14, p. 14 of arXiv:1309.1679v9, dated 13 September 2013.",
+        "path": "README.md",
+        "prior_credit": "Zhi-Wei Sun posed the conjecture. Remark 3.14 proves the necessary final label after fixing the initial zero and gives a permutation at size twenty.",
+        "revision": "b0b77006c417aa2ed59d71ba535062923dbe4246",
+        "sha256": "a16fa61b6bb0d2ae3389ec35ab1258f45f0a03861222f2e9df2125530bd83988"
+      },
+      "state": "ready",
+      "target_digest": "84ea37d7feb6563d2a9dd215304816dc2be7724e13da8e86d357fd5fdd8f61c4"
     }
   }
 }

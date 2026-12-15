@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n=0 因正性排除，n=4 明示排除。对 n=4，两端固定后的六种排列复算均有合数边。",
+      "clause": "size",
+      "conclusion": "所有且仅有原文允许的规模进入其后的存在性陈述。",
+      "definitions": "非负自然数带 0<n 与原文 positive integer 的域相同。n 是最大标签，排列长度为 n+1。",
+      "dependencies": "依赖自然数的序和相异关系。",
+      "hypotheses": "正性和 n≠4 都写在原文首句。对允许的 n 无上界，也无奇偶或同余限制。",
+      "nonvacuity": "n=1 是最小允许值，其排列 (0,1) 满足要求。",
+      "quantifiers": "对每个 n 先检查 0<n 与 n≠4，再分别选择该规模的排列。",
+      "scope_and_credit": "README 第 5、17 行与 Target 第 4 行对应，条件来自孙智伟猜想 3.14。https://arxiv.org/pdf/1309.1679v9#page=14",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1 时为两标签排列，端点指定唯一候选。",
+      "clause": "permutation",
+      "conclusion": "e 给出索引从 0 到 n 的完整排列。反向可从任何这样的有序标签表建立位置到标签的双射。",
+      "definitions": "Fin (n + 1) 的位置和值均以 0 至 n 表示。Equiv 的双射性给出每个标签出现恰好一次。",
+      "dependencies": "依赖 Fin、Equiv 和向自然数的 val 投影。",
+      "hypotheses": "e 的定义域和值域均有 n+1 个元素，端点随后以合取约束。",
+      "nonvacuity": "附注中的 n=20 标签表恰覆盖 0 到 20，可视为 Fin 21 上的双射。",
+      "quantifiers": "每个合格 n 选一个 e，两个端点和所有边共用这个 e。",
+      "scope_and_credit": "README 第 5 行与 Target 第 5 行对应，置换的有限集合取自原文。https://arxiv.org/pdf/1309.1679v9#page=14",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1 时首位零和末位一仍为不同位置。",
+      "clause": "first-label",
+      "conclusion": "标签零恰在首位，位置 j 的循环计数从零开始。",
+      "definitions": "e 0 取位置零的标签，val 给出该标签的数值。",
+      "dependencies": "依赖 Fin 的零位置及双射的单射性。",
+      "hypotheses": "原文规定 i₀=0，以零固定循环书写的起点。",
+      "nonvacuity": "原文 n=20 的见证从零开始。",
+      "quantifiers": "同一个存在见证须满足首位等式。",
+      "scope_and_credit": "README 第 5 行与 Target 第 6 行对应，首位条件由原文明列。https://arxiv.org/pdf/1309.1679v9#page=14",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "末边 1→0 的测试值恰为 3，所以附注的标签和大于 1 的局部前提在此边不成立。",
+      "clause": "last-label",
+      "conclusion": "末位标签为 1。附注使用局部事实，若后继是 3 的倍数且两标签之和大于 1，素性迫使前驱也是 3 的倍数。若末项大于 1，从末项到零的边向前反推，所有非零标签都须被 3 整除，与标签 1 的出现矛盾。这个局部论证没有给目标增加整除假设。",
+      "definitions": "Fin.last n 在 Fin (n+1) 中的数值为 n，故这里把位置 n 的标签固定为 1。",
+      "dependencies": "目标使用 Fin.last 和 val。来源的必要性推理使用模 3 的平方剩余与素数的整除性质。",
+      "hypotheses": "原句明写 iₙ=1。附注在首位固定为零且各边值皆为素数时证明该条件必然成立。",
+      "nonvacuity": "n=1 的标签表及附注的 n=20 例子都以 1 结尾。",
+      "quantifiers": "同一个存在见证须同时满足首位和末位等式。",
+      "scope_and_credit": "README 第 5 行与 Target 第 7 行对应。末项要求及其必要性证明归孙智伟，论证的结论为所需端点。https://arxiv.org/pdf/1309.1679v9#page=14",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1 时检查 0→1 和 1→0 两条有向边，两条都给出 3。",
+      "clause": "all-edges",
+      "conclusion": "检查从 0 到 n 的全部 n+1 个起点，覆盖最后一个位置及其闭合边。",
+      "definitions": "Lean 的变量 i 是位置，(e i).val 才是原文 iⱼ 所代表的标签。",
+      "dependencies": "依赖 Fin 的索引范围和全称量化。",
+      "hypotheses": "所有边使用同一排列与固定后继方向。原文要求 n+1 个数逐个符合条件。",
+      "nonvacuity": "Fin (n+1) 在所有允许规模至少有两个元素。",
+      "quantifiers": "先取 e，再对每个 i : Fin (n+1) 检验。每个位置 j=0,…,n 恰为一条边的起点。",
+      "scope_and_credit": "README 第 5 行与 Target 第 8–9 行对应，量词范围来自原文列出的 n+1 个数。https://arxiv.org/pdf/1309.1679v9#page=14",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1 时从第二个位置回到第一个位置，仍保留反向的闭合边。",
+      "clause": "closing-edge",
+      "conclusion": "闭合项求末位标签的平方加首位标签，具体为 1²+0。对应素性检验值为 3。",
+      "definitions": "finRotate (n + 1) 在位置 j<n 处取 j+1，在 j=n 处取 0。后继位置再由 e 取标签。",
+      "dependencies": "依赖 finRotate 的前进一位与末位回绕以及 Fin.last。",
+      "hypotheses": "README 明写 i_{n+1}=i₀，原文把 iₙ²+i₀ 列为最后一项。",
+      "nonvacuity": "每个允许规模都有末位及其后继零位置。",
+      "quantifiers": "循环后继作用于每个位置，包括 i=Fin.last n。",
+      "scope_and_credit": "README 第 9 行与 Target 第 8–9 行对应，闭合方向由原文最后一项确定。https://arxiv.org/pdf/1309.1679v9#page=14",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "两端固定后闭合边的 p 为 3。附注例子的 131 出现两次，符合逐边素性。",
+      "clause": "prime-condition",
+      "conclusion": "Nat.Prime 的参数恰与中英双语的 2(i_j²+i_{j+1})+1 同义，且与原文的奇素数形式双向等价。",
+      "definitions": "设 x=iⱼ²+i_{j+1}。原文的奇素数 p 满足 x=(p−1)/2 时，2x+1=p，因为 p−1 为偶数。若 Nat.Prime (2x+1)，取 p=2x+1，它自动为奇数，并有 (p−1)/2=x。",
+      "dependencies": "依赖自然数的平方、加法、乘法、Nat.Prime 及奇数的整数算术。",
+      "hypotheses": "x 由自然数标签计算。当前项平方，后继项只取一次方。没有全局整除或各边值互异的要求。",
+      "nonvacuity": "原文规模二十的见证通过逐边试除，21 个检验值均为素数。",
+      "quantifiers": "对每条边独立检验由这一边确定的 p，同一 p 可由多条边得到。",
+      "scope_and_credit": "README 第 7、9 行与 Target 第 9 行对应。平方加后继及奇素数条件均出自孙智伟的猜想 3.14。https://arxiv.org/pdf/1309.1679v9#page=14",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dbbd488954da633188fb279beb90547988734ae3a6d9995151b9649816746597",
+  "repository": "lean4human/L4H-20261215-031731-2B37-SunCircularSquareSuccessorPrimes",
+  "reviewer_operation": "site-review-FKGak3JwxYzbK18rKY61y9H3UNVkB7f-sqQwy1RIEXE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定 PDF 有 19 页，重算 SHA-256 为 585d2be6067c015021ceb741710b1cbb1ad46d1c71eeef33455c96e81aaba417，与固定目录 identity.json 相符。首页载作者 Zhi-Wei Sun、期刊卷期页码及 arXiv v9 的 2020 年 3 月 2 日版本标记。独立读取第 14 页的排版和文本，确认猜想号 3.14 及所标 2013 年 9 月 13 日。将原句的换行和数学排版转写后，与 source-item.json 的 quotation 逐字相合。附注紧接其后，原文把 n=20 例子的交叉指引印成 Conjecture 3.16。该例含 0 且固定为首项，以 1 结尾，逐边平方加后继，符合 3.14 的定义。实际复算 21 个素数为 7、43、307、193、487、661、113、839、751、419、347、37、23、131、547、601、263、211、67、131、3。第 14 页的 3.16 则以 1 到 n 为标签，测试相邻标签的乘积式。https://arxiv.org/pdf/1309.1679v9#page=1 https://arxiv.org/pdf/1309.1679v9#page=14\n\n管理保存的永久题号为 L4H-20261215-031731-2B37-SunCircularSquareSuccessorPrimes，内部记录为 6b20b14b2b3d673d08892b37。admin-current.json 的 content 与 registered-context.json 的 body.content 完全相同。review-entry.original.json 的坐标投影与 review-context.json、coordinates.json 一致，审核状态为 awaiting_review，修订为 1，源提交为 b0b77006c417aa2ed59d71ba535062923dbe4246。冻结 Target.lean 与两份管理登记解码后的 leanStatement 的 UTF-8 字节相同，含末尾换行，重算 SHA-256 为 84ea37d7feb6563d2a9dd215304816dc2be7724e13da8e86d357fd5fdd8f61c4。README 第 1–17 行的标题、英文题面、来源和假设与管理记录及其英文翻译字段逐字相同。中文翻译与英文采用相同的八个数学片段，集合和排列在句中的出现顺序随语序调整。两种语言都先对 n 全称量化，再取一个排列并检查全部 n+1 条有向边，端点、后继下标、加一和素性均一致。\n\n管理端将此题登记为 open-question，研究主题为 number-theory 和 combinatorics，并保存 research-paper 与 conjecture 标签。实际 references 的第一条以 original-conjecture 归属孙智伟，origin.year 为 2013，sourceYear 为 2020。引文同时载印刷期刊年份 2019，明确第 14 页定位属于 2020 年的 arXiv v9。第二条定位同页的附注 3.14，第三条定位 A229082，分别对应末项必要性及单个例子、原文所列相关数据。附注和数列未被登记为全题的解答来源。附注的书面模 3 推理只确立末项必要性，n=20 的见证只覆盖一个规模。管理端 priorCredit 与这一范围一致。论文的参考文献第 10 条确实列出 A229082。https://arxiv.org/pdf/1309.1679v9#page=1 https://arxiv.org/pdf/1309.1679v9#page=14 https://arxiv.org/pdf/1309.1679v9#page=18 https://oeis.org/A229082\n\n按给定 results.ndjson，题号查询 q-4 与题名查询 sun-3.14 均返回 HTTP 200、空 candidates 及 nextBefore=null，论文标识和题名查询也无候选。查重结论限于回执覆盖的查询。固定全文目录的 site.json 对应已解的 3.9，其条件为相邻和互素，不能用作 3.14 的解答。逐条检查七个 README 与 Target 字面锚点。此次验收基于固定件的静态阅读、字节比对及原例和边界的有限整数复算。https://arxiv.org/pdf/1309.1679v9#page=12 https://arxiv.org/pdf/1309.1679v9#page=14",
+  "source_digest": "a16fa61b6bb0d2ae3389ec35ab1258f45f0a03861222f2e9df2125530bd83988",
+  "target_id": "proposition"
+}

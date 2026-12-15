@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "for every positive integer $n\\ne4$",
+      "id": "size",
+      "lean_fragment": "∀ n : ℕ, 0 < n → n ≠ 4 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there is a circular permutation $(i_0,i_1,\\ldots,i_n)$ of $\\{0,1,\\ldots,n\\}$",
+      "id": "permutation",
+      "lean_fragment": "∃ e : Fin (n + 1) ≃ Fin (n + 1),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$i_0=0$",
+      "id": "first-label",
+      "lean_fragment": "(e 0).val = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$i_n=1$",
+      "id": "last-label",
+      "lean_fragment": "(e (Fin.last n)).val = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for each $j=0,1,\\ldots,n$",
+      "id": "all-edges",
+      "lean_fragment": "∀ i : Fin (n + 1),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where $i_{n+1}=i_0$.",
+      "id": "closing-edge",
+      "lean_fragment": "(e (finRotate (n + 1) i)).val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$2(i_j^2+i_{j+1})+1$$\n\nis prime",
+      "id": "prime-condition",
+      "lean_fragment": "Nat.Prime (2 * ((e i).val ^ 2 + (e (finRotate (n + 1) i)).val) + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b0b77006c417aa2ed59d71ba535062923dbe4246",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement uses a single permutation at each permitted size and checks the prime obtained on every directed edge, including the edge back to zero.",
+      "credit": "Zhi-Wei Sun posed Conjecture 3.14. In the accompanying remark he proves that the final label must be one when the cycle starts at zero, and gives an example at size twenty. The remark cites OEIS sequence A229082 for related data.",
+      "motivation": "Sun asks whether the labels from zero through a given positive size other than four can be arranged around a cycle so that each label squared plus its successor is half of one less than an odd prime.",
+      "statement": "Prove or disprove that for every positive integer $n\\ne4$ there is a circular permutation $(i_0,i_1,\\ldots,i_n)$ of $\\{0,1,\\ldots,n\\}$ with $i_0=0$ and $i_n=1$ such that for each $j=0,1,\\ldots,n$ the integer\n\n$$2(i_j^2+i_{j+1})+1$$\n\nis prime, where $i_{n+1}=i_0$.",
+      "title": "Sun’s Conjecture 3.14 on primes from a square and its cyclic successor"
+    },
+    "zh": {
+      "contribution": "形式化对每个允许的规模取同一个排列，检查每条有向边所得整数的素性，其中包括从末项回到零的边。",
+      "credit": "孙智伟提出猜想 3.14，在附注中证明从零开始时末项必须为一，并给出规模二十的例子。附注引用整数数列在线百科的 A229082 作为相关数据。",
+      "motivation": "孙智伟研究能否把零到给定正整数的各个标签排成一圈，使每项的平方加后继都等于某个奇素数减一后的一半。原题排除规模四。",
+      "statement": "证明或否证下述命题。对每个正整数 $n\\ne4$，存在 $\\{0,1,\\ldots,n\\}$ 的循环排列 $(i_0,i_1,\\ldots,i_n)$，满足 $i_0=0$ 和 $i_n=1$，使得对每个 $j=0,1,\\ldots,n$，整数\n\n$$2(i_j^2+i_{j+1})+1$$\n\n都是素数，其中 $i_{n+1}=i_0$。",
+      "title": "孙智伟关于循环排列中平方与后继的素数猜想 3.14"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-031731-2B37-SunCircularSquareSuccessorPrimes",
+  "review_scope": {
+    "boundary_cases": "n=1 在原题范围内，排列 (0,1) 的两条有向边都给 3。原题排除 n=0 和 n=4。闭合边固定为 1→0，给出素数 3。",
+    "correspondence": {
+      "conclusion": "对每个合格的 n，存在一个同时满足两个端点与所有 n+1 条有向循环边素性要求的排列。README 的证明或否证请求及登记的 open-question 类型保留了原题的猜想地位。",
+      "correspondence": "README 第 5、7、9、17 行分别给出规模、排列、端点、逐边公式和闭合约定。Target.lean 第 4–9 行依次量化 n、排列和位置。Fin (n + 1) 的 val 取 0 到 n，Fin.last n 对应位置 n，finRotate (n + 1) 取下一位置并在 n 处回到 0。Nat.Prime 作用于自然数 2(i_j²+i_{j+1})+1，e 统一用于每一条边。",
+      "definitions": "以 0 到 n 为位置和标签，循环排列把每个标签恰用一次。每条有向边取当前标签的平方加后继标签，末位后继为首位。对整数 x 等于当前边的这个和，x=(p−1)/2 且 p 为奇素数等价于 2x+1 为素数。边上的 p 由该边确定，可以重复。",
+      "hypotheses": "n 是任意正整数且 n≠4。排列必须从 0 开始、以 1 结束。附注的模 3 条件用于证明末项的必要性，登记的全题只采用猜想本身的规模、端点和逐边素性条件。",
+      "reviewer": "site-review-FKGak3JwxYzbK18rKY61y9H3UNVkB7f-sqQwy1RIEXE",
+      "scope": "验收覆盖猜想 3.14 的完整存在性陈述。附注 3.14 的末项必要性论证、规模二十的见证和 OEIS A229082 是相关来源。猜想 3.15 的四倍式、猜想 3.16 的相邻乘积式及猜想 3.9 的相邻和互素条件各有独立题面。https://arxiv.org/pdf/1309.1679v9#page=14 https://arxiv.org/pdf/1309.1679v9#page=12",
+      "source_statement": "孙智伟在 arXiv:1309.1679v9 印刷及 PDF 第 14 页将此题列为 Conjecture 3.14，题号后记为 2013-09-13。原句转写为 “For any positive integer $n\\ne 4$, there exists a circular permutation $(i_0,i_1,\\ldots,i_n)$ of $0,1,\\ldots,n$ with $i_0=0$ and $i_n=1$ such that all the $n+1$ numbers $i_0^2+i_1,i_1^2+i_2,\\ldots,i_{n-1}^2+i_n,i_n^2+i_0$ are of the form $(p-1)/2$, where $p$ is an odd prime.” https://arxiv.org/pdf/1309.1679v9#page=14"
+    },
+    "dependencies": "Target 导入 Mathlib，使用自然数序与算术、Nat.Prime、有限类型 Fin、双射 Equiv、末位置 Fin.last 和循环后继 finRotate。原文附注的模 3 论证提供末项的出处。",
+    "domains": "n 及所有标签取自然数。位置集合和标签集合均为 {0,…,n}。平方、和及素性检验在自然数中解释。",
+    "nonvacuity": "n=1 有实际见证 (0,1)。附注 3.14 给出 n=20 的排列，其中含 0 到 20 各一次，逐边复算得到 21 个素数。https://arxiv.org/pdf/1309.1679v9#page=14",
+    "preparer": "site-publication-b0b77006c417aa2ed59d71ba535062923dbe4246",
+    "reviewer": "site-review-FKGak3JwxYzbK18rKY61y9H3UNVkB7f-sqQwy1RIEXE",
+    "source_sha256": "a16fa61b6bb0d2ae3389ec35ab1258f45f0a03861222f2e9df2125530bd83988",
+    "target_digest": "84ea37d7feb6563d2a9dd215304816dc2be7724e13da8e86d357fd5fdd8f61c4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Conjecture 3.14, p. 14 of arXiv:1309.1679v9, dated 13 September 2013.",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun posed the conjecture. Remark 3.14 proves the necessary final label after fixing the initial zero and gives a permutation at size twenty.",
+    "revision": "b0b77006c417aa2ed59d71ba535062923dbe4246",
+    "sha256": "a16fa61b6bb0d2ae3389ec35ab1258f45f0a03861222f2e9df2125530bd83988"
+  },
+  "source_digest": "a16fa61b6bb0d2ae3389ec35ab1258f45f0a03861222f2e9df2125530bd83988",
+  "sources": {
+    "README.md": {
+      "sha256": "a16fa61b6bb0d2ae3389ec35ab1258f45f0a03861222f2e9df2125530bd83988"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n → n ≠ 4 →\n    ∃ e : Fin (n + 1) ≃ Fin (n + 1),\n      (e 0).val = 0 ∧\n      (e (Fin.last n)).val = 1 ∧\n      ∀ i : Fin (n + 1),\n        Nat.Prime (2 * ((e i).val ^ 2 + (e (finRotate (n + 1) i)).val) + 1)\n",
+    "state": "preparing",
+    "target_digest": "84ea37d7feb6563d2a9dd215304816dc2be7724e13da8e86d357fd5fdd8f61c4"
+  },
+  "target_id": "proposition"
+}
